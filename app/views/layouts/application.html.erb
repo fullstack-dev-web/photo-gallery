@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Photo Gallery" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <a href="<%= root_path %>" class="navbar-brand">
+        <%= image_tag "logo.svg", alt: "Clever", height: 32 %>
+        <span>Photo Gallery</span>
+      </a>
+      <% if signed_in? %>
+        <span class="navbar-user"><%= current_user.email %></span>
+        <%= button_to "Sign out", logout_path, method: :delete, class: "btn btn-secondary" %>
+      <% end %>
+    </nav>
+
+    <% if notice %>
+      <div class="flash flash-notice"><%= notice %></div>
+    <% end %>
+    <% if alert %>
+      <div class="flash flash-alert"><%= alert %></div>
+    <% end %>
+
+    <main>
+      <%= yield %>
+    </main>
+  </body>
+</html>
